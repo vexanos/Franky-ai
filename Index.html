@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRANKY - AI Game Creator</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #212121;
+  color: #ececec;
+  font-family: Arial, sans-serif;
+}
+header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-bottom: 1px solid #383838;
+  font-size: 21px;
+  font-weight: bold;
+}
+.logo { color: #65c8ff; margin-right: 10px; }
+main {
+  max-width: 780px;
+  margin: 15vh auto 0;
+  padding: 20px;
+  text-align: center;
+}
+h1 { font-size: 32px; }
+.subtitle { color: #aaa; line-height: 1.6; }
+.composer {
+  margin-top: 35px;
+  background: #303030;
+  border: 1px solid #454545;
+  border-radius: 22px;
+  padding: 16px;
+  text-align: left;
+}
+textarea {
+  width: 100%;
+  min-height: 100px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 16px;
+  resize: vertical;
+}
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+button, .upload {
+  border: none;
+  border-radius: 20px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+.upload { background: #414141; color: white; }
+.send { background: #65c8ff; color: #111; font-weight: bold; }
+#image { display: none; }
+#preview { max-width: 100px; max-height: 100px; display: none; margin: 10px 0; border-radius: 10px; }
+#status { color: #aaa; margin-top: 20px; }
+footer { text-align: center; color: #777; margin-top: 70px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header><span class="logo">⚙</span> FRANKY</header>
+<main>
+  <h1>What are we building today?</h1>
+  <p class="subtitle">Turn your imagination into 3D game ideas.<br>Describe your world and let FRANKY help you plan it.</p>
+
+  <div class="composer">
+    <textarea id="prompt" placeholder="Describe the 3D game you want to create..."></textarea>
+    <img id="preview" alt="Selected image preview">
+    <div class="controls">
+      <label class="upload" for="image">＋ Add image</label>
+      <input type="file" id="image" accept="image/*">
+      <button class="send" onclick="createGame()">↑</button>
+    </div>
+  </div>
+  <p id="status">FRANKY AI engine is under development.</p>
+</main>
+<footer>FRANKY · AI GAME CREATOR · VERSION 0.1</footer>
+
+<script>
+const imageInput = document.getElementById("image");
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+  if (!file) return;
+  const preview = document.getElementById("preview");
+  preview.src = URL.createObjectURL(file);
+  preview.style.display = "block";
+});
+
+function createGame() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const status = document.getElementById("status");
+
+  if (!prompt) {
+    status.textContent = "Please describe your game first.";
+    return;
+  }
+
+  status.textContent =
+    "Your idea: " + prompt +
+    " | FRANKY's AI engine is not connected yet.";
+}
+</script>
+</body>
+</html>
